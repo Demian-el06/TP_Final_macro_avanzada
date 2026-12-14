@@ -1,0 +1,46 @@
+FIGURAS DE LOS SHOCKS - RBC con gasto e inversion publica
+
+Un solo modelo con dos impuestos: uno proporcional (tau) y uno de suma fija (T).
+Los dos regimenes parten del MISMO estado estacionario (tau = 0.2, T = 0) y solo
+difieren en que impuesto se ajusta cuando cambia el gasto.
+
+Como leerlas
+  - Azul = regimen A (tau queda fijo y el aumento del gasto se paga con suma fija).
+  - Rojo = regimen B (T queda fijo y el aumento del gasto se paga subiendo tau).
+  - Lineas claras (celeste/naranja) = gamma = 0: la obra publica no ayuda a producir.
+  - Gris (figura 1) = RBC canonico: sin gobierno (sin gasto ni impuestos).
+  - En las figuras 4 a 9: Producto, Consumo e Inversion estan en "unidades"
+    del aumento del gasto (1 unidad = 1% del producto inicial). O sea, el
+    numero del producto ES el multiplicador. Horas y salario en %, tasas en
+    puntos porcentuales. t = 0 es antes del shock; el shock llega en t = 1.
+  - Las figuras estan en PNG en esta carpeta y en PDF en figuras/pdf.
+
+SHOCKS AR(1): el gasto sube por sorpresa y vuelve de a poco (rho = 0.9, anual)
+  fig1_productividad.png      Shock de productividad de 1%: Y sube 1.16% (A),
+                              1.45% (B) y 1.35% (RBC canonico).
+  fig2_gasto_ar1.png          Shock al gasto basico (sube 1% del producto).
+  fig3_inversion_ar1.png      Shock a la inversion publica (gamma 0.05 y 0).
+
+SHOCKS TIPO BAXTER Y KING: el gasto sube por sorpresa y despues todos saben
+cuanto dura
+  fig4_gasto_permanente.png      Gasto basico sube PARA SIEMPRE.
+                                 A: Y sube 0.80 y llega a 1.06 (BK: 1.16).
+                                 B: Y cae a -1.12 (BK: -1.10).
+  fig5_gasto_4anios.png          Gasto basico sube 4 ANIOS ("guerra" de BK).
+                                 A: Y +0.55 al inicio (BK: 0.56). B: Y -0.52.
+  fig8_gasto_1anio.png           Gasto basico sube 1 ANIO.
+                                 A: Y apenas +0.20 (BK: 0.20). B: Y -0.82.
+  fig6_inversion_permanente.png  Inversion publica sube PARA SIEMPRE.
+                                 A con gamma 0.05: Y llega a 2.31 (BK: 2.64).
+                                 B: termina en +0.82.
+  fig7_inversion_4anios.png      Inversion publica sube 4 ANIOS. La obra queda:
+                                 en el anio 5 Y sigue +0.24 con gamma 0.05
+                                 (con gamma 0: -0.14).
+  fig9_inversion_1anio.png       Inversion publica sube 1 ANIO.
+
+Idea principal: el mismo gasto hace crecer la economia si se paga con suma
+fija y la achica si se paga con impuesto al ingreso; cuanto mas dura, mas
+efecto tiene; y la inversion publica productiva deja efectos despues de que
+el gasto termina.
+
+Los numeros completos estan en resultados.txt.

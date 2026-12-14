@@ -1,11 +1,10 @@
 # Archivos que genera Dynare en cada corrida
-codigos/+modelo_fiscal/
-codigos/modelo_fiscal/
+codigos/+rbc_gasto_inversion/
+codigos/+rbc_gasto_inversion_bk/
+codigos/rbc_gasto_inversion/
+codigos/rbc_gasto_inversion_bk/
 codigos/*.log
 codigos/*.jnl
-
-# Resultados intermedios (se regeneran con main.m)
-resultados/*.mat
 
 # Archivos temporales de MATLAB / Octave
 *.asv

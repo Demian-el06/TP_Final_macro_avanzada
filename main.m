@@ -1,51 +1,70 @@
 %% =====================================================================
-%  TP final - Macroeconomía Avanzada (Maestría en Economía, UNLP)
-%  RBC con gasto público, inversión pública productiva, deuda y
-%  rezagos de implementación.
+%  RBC CON GASTO E INVERSION PUBLICA - corre todo el trabajo
 %
-%  Este script corre TODO el trabajo:
-%    1. Agrega Dynare al path (si no está).
-%    2. Corre los experimentos de modelo_fiscal.mod y guarda los
-%       resultados en resultados/*.mat.
-%    3. Calcula la tabla de multiplicadores (resultados/multiplicadores.csv).
-%    4. Genera las figuras en PDF (figuras/*.pdf) con exportar_figuras.m.
+%  1. Agrega Dynare al path (si no esta).
+%  2. Corre el modelo con shocks AR(1) (rbc_gasto_inversion.mod) y los
+%     experimentos de Baxter y King (rbc_gasto_inversion_bk.mod), en los
+%     regimenes A (suma fija) y B (distorsivo), y el RBC canonico.
+%  3. Guarda las simulaciones en resultados/simulaciones.mat.
+%  4. Escribe figuras/resultados.txt y las figuras en PNG (figuras/).
+%  5. Exporta las mismas figuras en PDF (figuras/pdf/).
 %
-%  Uso: abrir MATLAB u Octave en cualquier carpeta y correr este archivo
-%  (botón Run, o escribir "run main.m" con la ruta completa). No hace
-%  falta cambiar ninguna ruta.
+%  Uso: abrir MATLAB u Octave y correr este archivo (boton Run).
+%  No hace falta cambiar ninguna ruta.
 %  =====================================================================
 
 clear; close all; clc;
 
-% Opciones
-mostrar_dynare = false;   % true: muestra la salida completa de Dynare
-
-% ----------------------------- Rutas ----------------------------------
-raiz           = fileparts(mfilename('fullpath'));
-dir_codigos    = fullfile(raiz, 'codigos');
-dir_resultados = fullfile(raiz, 'resultados');
-dir_figuras    = fullfile(raiz, 'figuras');
-if exist(dir_resultados, 'dir') ~= 7, mkdir(dir_resultados); end
-if exist(dir_figuras, 'dir') ~= 7,    mkdir(dir_figuras);    end
-addpath(dir_codigos);
-
-% ----------------------------- Dynare ---------------------------------
+raiz      = fileparts(mfilename('fullpath'));
+dir_cod   = fullfile(raiz, 'codigos');
+dir_res   = fullfile(raiz, 'resultados');
+dir_fig   = fullfile(raiz, 'figuras');
+if exist(dir_res, 'dir') ~= 7, mkdir(dir_res); end
+if exist(dir_fig, 'dir') ~= 7, mkdir(dir_fig); end
+addpath(dir_cod);
 agregar_dynare();
 
-% -------------------------- Experimentos ------------------------------
-lista_E = lista_experimentos();
-fprintf('\nCorriendo %d experimentos...\n', numel(lista_E));
-t0 = tic;
-for k_exp = 1:numel(lista_E)
-    fprintf('  [%2d/%2d] %s\n', k_exp, numel(lista_E), lista_E(k_exp).descripcion);
-    correr_modelo(lista_E(k_exp), dir_codigos, dir_resultados, mostrar_dynare);
+dir_inicial = pwd;
+cd(dir_cod);
+try
+    % ----------------- Parte 1: shocks AR(1) ------------------------------
+    fprintf('Parte 1: shocks AR(1)...\n');
+    D.RA   = correr_estocastico(1, 0.05);      % regimen A, gamma = 0.05
+    D.RB   = correr_estocastico(2, 0.05);      % regimen B, gamma = 0.05
+    D.RA0  = correr_estocastico(1, 0);         % regimen A, gamma = 0
+    D.RB0  = correr_estocastico(2, 0);         % regimen B, gamma = 0
+    D.RCan = correr_estocastico(1, 0, 1);      % RBC canonico (sin gobierno)
+
+    % ----------------- Parte 2: experimentos de Baxter y King -------------
+    % D.bk{caso, g, gasto, d}: caso 1-2, g (1: gamma 0.05, 2: gamma 0),
+    % gasto 1-2 (basico, inversion), d indice en D.duraciones.
+    fprintf('Parte 2: experimentos de Baxter y King...\n');
+    D.duraciones = [0 1 2 4 6 10 20];          % 0 = permanente
+    D.gammas     = [0.05 0];
+    for caso = 1:2
+        for gasto = 1:2
+            for g = 1:2
+                if gasto == 1 && g == 2, continue; end   % el gasto basico no depende de gamma
+                for d = 1:numel(D.duraciones)
+                    dur = D.duraciones(d);
+                    if gasto == 2 && ~ismember(dur, [0 1 4]), continue; end
+                    D.bk{caso, g, gasto, d} = correr_bk(caso, D.gammas(g), gasto, dur);
+                end
+            end
+        end
+    end
+catch err
+    cd(dir_inicial);
+    rethrow(err);
 end
-fprintf('Experimentos terminados en %.0f segundos.\n', toc(t0));
+cd(dir_inicial);
 
-% ------------------------- Multiplicadores ----------------------------
-tabla_multiplicadores(dir_resultados);
+save(fullfile(dir_res, 'simulaciones.mat'), 'D', '-v7');
 
-% ----------------------------- Figuras --------------------------------
-run(fullfile(raiz, 'exportar_figuras.m'));
+% ----------------- Resultados y figuras ---------------------------------
+escribir_resultados(D, fullfile(dir_fig, 'resultados.txt'));
+fprintf('Figuras en PNG...\n');
+graficar_todo(D, dir_fig, '.png');
+run(fullfile(raiz, 'exportar_figuras_pdf.m'));
 
-fprintf('\nListo. Resultados en "%s" y figuras en "%s".\n', dir_resultados, dir_figuras);
+fprintf('\nListo. Resultados en %s\n', dir_fig);

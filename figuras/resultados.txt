@@ -1,0 +1,65 @@
+RESULTADOS - RBC con gasto e inversion publica (gamma = 0.05 salvo aclaracion)
+Regimen A: tau fijo en 0.2 y el impuesto de suma fija T se ajusta.
+Regimen B: T fijo y tau se ajusta. Ambos parten del mismo estado estacionario.
+
+ESTADO ESTACIONARIO (igual en A y B)    Modelo   RBC canonico
+  Y                               0.2828        0.3934
+  C                               0.1686        0.2933
+  I                               0.0576        0.1001
+  K                               0.5758        1.0014
+  N                               0.2000        0.2000
+  KG                              0.1414        0.0000
+  tau                             0.2000        0.0000
+  T                               0.0000        0.0000
+  K/Y                             2.0364        2.5455
+  IG/Y                            0.0500        0.0000
+  G/Y                             0.2000        0.0000
+
+PARTE 1 - SHOCKS AR(1) (rho = 0.9): multiplicador del producto dY/dG
+  Impacto = dY/dG en t = 1. Acumulado = suma descontada (beta^t) de dY / suma descontada de dG.
+  Shock y regimen                          |  Impacto |  Acumul.
+  Gasto basico, A, gamma=0.05              |     0.62 |     0.64
+  Gasto basico, B, gamma=0.05              |    -0.45 |    -1.18
+  Inversion publica, A, gamma=0.05         |     0.51 |     1.36
+  Inversion publica, B, gamma=0.05         |    -0.57 |    -0.12
+  Inversion publica, A, gamma=0            |     0.62 |     0.64
+  Inversion publica, B, gamma=0            |    -0.45 |    -1.18
+  Shock de productividad 1%: Y sube 1.16% (A), 1.45% (B) y 1.35% (RBC canonico) en t = 1
+
+PARTE 2 - BAXTER Y KING: aumentos PERMANENTES (unidades de gasto; N en %; tau en pp)
+  Experimento                |  Y t=1  C t=1  I t=1 |   Y LP   C LP   I LP |  N% LP tau LP |  BK Y LP
+  Gasto basico, A            |   0.80  -0.54   0.34 |   1.06  -0.16   0.22 |   1.06   0.00 |     1.16
+  Gasto basico, B            |  -0.30  -0.59  -0.71 |  -1.12  -1.58  -0.54 |   0.00   1.24 |    -1.10
+  Inversion, A, gamma=0.05   |   0.66  -0.45   0.11 |   2.31   0.84   0.47 |   0.71   0.00 |     2.64
+  Inversion, B, gamma=0.05   |  -0.45  -0.51  -0.95 |   0.82  -0.13  -0.05 |  -0.00   0.83 |        -
+  Inversion, A, gamma=0      |   0.80  -0.54   0.34 |   1.06  -0.16   0.22 |   1.06   0.00 |     1.16
+  Inversion, B, gamma=0      |  -0.30  -0.59  -0.71 |  -1.12  -1.58  -0.54 |   0.00   1.24 |    -1.10
+  Tasa real al impacto (gasto basico, A): +0.11 pp
+
+PARTE 2 - BAXTER Y KING: aumentos por 4 ANIOS
+  Experimento                |  Y t=1  C t=1  I t=1 |  Y medio |    Y t=5
+  Gasto basico, A            |   0.55  -0.38  -0.07 |     0.37 |    -0.14
+  Gasto basico, B            |  -0.52  -0.47  -1.05 |    -0.89 |    -0.64
+  Inversion, A, gamma=0.05   |   0.46  -0.31  -0.23 |     0.44 |     0.24
+  Inversion, B, gamma=0.05   |  -0.63  -0.42  -1.21 |    -0.78 |    -0.14
+  Inversion, A, gamma=0      |   0.55  -0.38  -0.07 |     0.37 |    -0.14
+  Inversion, B, gamma=0      |  -0.52  -0.47  -1.05 |    -0.89 |    -0.64
+
+PARTE 2 - BAXTER Y KING: aumentos por 1 ANIO
+  Experimento                |  Y t=1  C t=1  I t=1 | N% t=1  Y t=5 | Y suma60
+  Gasto basico, A            |   0.20  -0.14  -0.65 |   0.35  -0.05 |    -0.30
+  Gasto basico, B            |  -0.82  -0.32  -1.50 |  -1.40  -0.15 |    -2.54
+  Inversion, A, gamma=0.05   |   0.17  -0.12  -0.72 |   0.29   0.05 |     1.29
+  Inversion, B, gamma=0.05   |  -0.86  -0.30  -1.56 |  -1.47  -0.02 |    -0.13
+  Inversion, A, gamma=0      |   0.20  -0.14  -0.65 |   0.35  -0.05 |    -0.30
+  Inversion, B, gamma=0      |  -0.82  -0.32  -1.50 |  -1.40  -0.15 |    -2.54
+
+PARTE 2 - DURACION DEL AUMENTO DEL GASTO BASICO Y MULTIPLICADOR DE IMPACTO
+  Duracion   |   Reg. A |   Reg. B |       BK
+  1 anios    |     0.20 |    -0.82 |     0.20
+  2 anios    |     0.36 |    -0.69 |     0.36
+  4 anios    |     0.55 |    -0.52 |     0.56
+  6 anios    |     0.66 |    -0.42 |     0.69
+  10 anios   |     0.75 |    -0.34 |     0.80
+  20 anios   |     0.79 |    -0.30 |     0.86
+  permanente |     0.80 |    -0.30 |     0.86
