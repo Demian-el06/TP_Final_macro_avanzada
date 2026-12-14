@@ -1,0 +1,13 @@
+# Archivos que genera Dynare en cada corrida
+codigos/+modelo_fiscal/
+codigos/modelo_fiscal/
+codigos/*.log
+codigos/*.jnl
+
+# Resultados intermedios (se regeneran con main.m)
+resultados/*.mat
+
+# Archivos temporales de MATLAB / Octave
+*.asv
+*.m~
+octave-workspace
