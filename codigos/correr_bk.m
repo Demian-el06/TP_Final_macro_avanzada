@@ -1,10 +1,7 @@
 function S = correr_bk(caso, gam, gasto, dur)
 % Corre rbc_gasto_inversion_bk.mod (prevision perfecta).
-%   caso : 1 = regimen A (suma fija), 2 = regimen B (distorsivo)
-%   gam  : productividad del capital publico
-%   gasto: 1 = gasto basico, 2 = inversion publica
-%   dur  : 0 = permanente, T = dura T anios
-% S.(v) es la trayectoria de v para t = 0,1,...,301 (t = 0: antes del shock).
+% caso: 1 = A, 2 = B; gasto: 1 = basico, 2 = inversion; dur: 0 = permanente.
+% S.(v) es la trayectoria de cada variable (t = 0 es antes del shock).
     limpiar_dynare('rbc_gasto_inversion_bk');
     clear -global M_ oo_ options_ oo_recursive_ estim_params_ bayestopt_ estimation_info dataset_ dataset_info
     global M_ oo_

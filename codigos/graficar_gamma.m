@@ -1,7 +1,5 @@
 function graficar_gamma(D, archivo)
-% Extension propia: producto ante un aumento permanente de la inversion
-% publica para distintos valores de gamma, en los regimenes A y B.
-% Producto en unidades (1 unidad = 1% del producto inicial).
+% Producto ante un aumento permanente de la inversion publica, distintos gamma.
     H = 40; t = 0:H;
     colores = [0.15 0.15 0.15; 0.00 0.38 0.95; 0.00 0.62 0.45; 1.00 0.55 0.00; 0.80 0.10 0.45];
     estilos = {':', '-', '--', '-.', '-'};

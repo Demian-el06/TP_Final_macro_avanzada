@@ -1,18 +1,9 @@
-// =====================================================================
-// RBC CON GASTO E INVERSION PUBLICA - VERSION CON SHOCKS AR(1)
-// Son las ecuaciones de modelo_rbc_gasto_inversion_publica.tex.
-//
-// Un solo modelo con dos impuestos: proporcional (tau) y de suma fija (T).
-// Los dos regimenes parten del mismo estado estacionario (tau = 0.2, T = 0)
-// y solo difieren en que impuesto se ajusta cuando cambia el gasto:
-//   -DCASO=1   Regimen A (suma fija): tau fijo, T se ajusta
-//   -DCASO=2   Regimen B (distorsivo): T fijo, tau se ajusta
-//   -DGAM=0.05 productividad del capital publico (gamma)
-//   -DCANON=1  RBC canonico: sin gobierno (sin gasto ni impuestos)
-//
-// Shocks: productividad (eA), gasto basico (eB) e inversion publica (eI),
-// todos AR(1) en logaritmos. Se resuelve linealizando (primer orden).
-// =====================================================================
+// RBC con gasto e inversion publica - shocks AR(1)
+// Opciones al llamar a dynare:
+//   -DCASO=1 regimen A (tau fijo, se ajusta T)   -DCASO=2 regimen B (T fijo, se ajusta tau)
+//   -DGAM    productividad del capital publico (gamma)
+//   -DCANON=1 RBC canonico, sin gobierno
+
 @#ifndef CASO
 @#define CASO = 1
 @#endif
@@ -33,31 +24,28 @@ varexo eA eB eI;
 parameters beta alpha gam deltaK deltaG thetaL rhoA rhoB rhoI GBss IGss
            taubar Tbar Nb sGB sGI rkB kyB kgy YB CB;
 
-// ---------------- Parametros (Baxter y King 1993, datos anuales) -------
-beta   = 1/1.065;   // tasa real de 6.5% anual
-alpha  = 0.42;      // parte del capital en el producto
-deltaK = 0.10;      // depreciacion del capital privado
-deltaG = 0.10;      // depreciacion del capital publico
-rhoA   = 0.90;      // persistencia de los shocks
+// Calibracion anual de Baxter y King (1993)
+beta   = 1/1.065;
+alpha  = 0.42;
+deltaK = 0.10;
+deltaG = 0.10;
+rhoA   = 0.90;
 rhoB   = 0.90;
 rhoI   = 0.90;
-Nb     = 0.20;      // horas de estado estacionario
+Nb     = 0.20;
 @#if CANON == 1
-gam    = 0;         // sin gobierno
+gam    = 0;
 taubar = 0;
 sGB    = 0;
 sGI    = 0;
 @#else
-gam    = @{GAM};    // productividad del capital publico
-taubar = 0.20;      // impuesto proporcional de estado estacionario
-sGB    = 0.15;      // GB/Y
-sGI    = 0.05;      // IG/Y
+gam    = @{GAM};
+taubar = 0.20;
+sGB    = 0.15;   // GB/Y
+sGI    = 0.05;   // IG/Y
 @#endif
 
-// Calibracion: thetaL y el nivel del gasto se eligen para que en estado
-// estacionario N = 0.2, GB/Y = 0.15, IG/Y = 0.05 y tau = 0.2 (como en BK).
-// Con estos valores T = 0: todo el gasto se paga con tau. El estado
-// estacionario es el mismo en los dos regimenes.
+// estado estacionario (es el mismo en A y B); thetaL sale de N = 0.2
 rkB  = (1/beta - 1 + deltaK)/(1 - taubar);
 kyB  = alpha/rkB;
 kgy  = sGI/deltaG;
@@ -66,40 +54,39 @@ CB   = YB - deltaK*kyB*YB - (sGB+sGI)*YB;
 thetaL = (1-taubar)*(1-alpha)*YB/Nb*(1-Nb)/CB;
 GBss = sGB*YB;
 IGss = sGI*YB;
-Tbar = GBss + IGss - taubar*YB;   // = 0 con la calibracion de BK
+Tbar = GBss + IGss - taubar*YB;   // da 0
 
 model;
-  thetaL/(1-N) = (1-tau)*w/C;                                // 1) trabajo
-  1/C = beta*((1-tau(+1))*rK(+1) + 1 - deltaK)/C(+1);        // 2) Euler
+  thetaL/(1-N) = (1-tau)*w/C;                          // oferta de trabajo
+  1/C = beta*((1-tau(+1))*rK(+1) + 1 - deltaK)/C(+1);  // Euler
 @#if CANON == 1
-  Y  = A*K(-1)^alpha*N^(1-alpha);                            // 3) produccion
+  Y  = A*K(-1)^alpha*N^(1-alpha);
 @#else
-  Y  = A*K(-1)^alpha*N^(1-alpha)*KG(-1)^gam;                 // 3) produccion
+  Y  = A*K(-1)^alpha*N^(1-alpha)*KG(-1)^gam;
 @#endif
-  rK = alpha*Y/K(-1);                                        // 4) demanda de capital
-  w  = (1-alpha)*Y/N;                                        // 5) demanda de trabajo
-  G  = GB + IG;                                              // 6) gasto total
-  KG = (1-deltaG)*KG(-1) + IG;                               // 7) capital publico
-  tau*Y + T = GB + IG;                                       // 8) presupuesto del gobierno
+  rK = alpha*Y/K(-1);
+  w  = (1-alpha)*Y/N;
+  G  = GB + IG;
+  KG = (1-deltaG)*KG(-1) + IG;
+  tau*Y + T = GB + IG;                                 // presupuesto del gobierno
 @#if CASO == 1
-  tau = taubar;                                              // 9) regimen A: tau fijo
+  tau = taubar;   // regimen A
 @#else
-  T = Tbar;                                                  // 9) regimen B: T fijo
+  T = Tbar;       // regimen B
 @#endif
-  K  = (1-deltaK)*K(-1) + I;                                 // 10) capital privado
-  Y  = C + I + GB + IG;                                      // 11) recursos
-  log(A)  = rhoA*log(A(-1)) + eA;                            // 12) productividad
+  K  = (1-deltaK)*K(-1) + I;
+  Y  = C + I + GB + IG;                                // recursos
+  log(A)  = rhoA*log(A(-1)) + eA;
 @#if CANON == 1
-  GB = 0;                                                    // sin gasto publico
+  GB = 0;
   IG = 0;
 @#else
-  log(GB) = (1-rhoB)*log(GBss) + rhoB*log(GB(-1)) + eB;      // 13) gasto basico
-  log(IG) = (1-rhoI)*log(IGss) + rhoI*log(IG(-1)) + eI;      // 14) inversion publica
+  log(GB) = (1-rhoB)*log(GBss) + rhoB*log(GB(-1)) + eB;
+  log(IG) = (1-rhoI)*log(IGss) + rhoI*log(IG(-1)) + eI;
 @#endif
 end;
 
 steady_state_model;
-  // Mismo estado estacionario en los dos regimenes (formulas del documento)
   A   = 1; GB = GBss; IG = IGss; G = GBss + IGss;
   KG  = IGss/deltaG;
   tau = taubar;

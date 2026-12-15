@@ -1,13 +1,5 @@
-%% =====================================================================
-%  EXPORTAR FIGURAS EN PDF
-%  Genera las figuras del trabajo como PDF vectorial en figuras/pdf/,
-%  a partir de las simulaciones guardadas en resultados/simulaciones.mat.
-%
-%  Si las simulaciones no existen todavia, primero hay que correr main.m
-%  (que al final llama a este script).
-%  Importante: cerrar los PDF si estan abiertos en otro programa, porque
-%  Windows no deja sobrescribir un archivo abierto.
-%  =====================================================================
+% Exporta las figuras en PDF (figuras/pdf) a partir de resultados/simulaciones.mat.
+% Hay que correr main.m antes. Si algun PDF esta abierto, cerrarlo primero.
 
 raiz_pdf = fileparts(mfilename('fullpath'));
 addpath(fullfile(raiz_pdf, 'codigos'));
@@ -24,7 +16,7 @@ inicio_pdf = now;
 fprintf('Figuras en PDF...\n');
 graficar_todo(sim.D, dir_pdf, '.pdf');
 
-% Verifica que cada PDF se haya actualizado en esta corrida
+% chequeo de que se hayan sobrescrito todos
 lista_pdf = dir(fullfile(dir_pdf, '*.pdf'));
 sin_actualizar = {};
 for k = 1:numel(lista_pdf)

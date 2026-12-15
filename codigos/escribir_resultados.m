@@ -7,7 +7,7 @@ function escribir_resultados(D, archivo)
     p('Regimen A: tau fijo en 0.2 y el impuesto de suma fija T se ajusta.\n');
     p('Regimen B: T fijo y tau se ajusta. Ambos parten del mismo estado estacionario.\n\n');
 
-    % ----------------------- Estado estacionario --------------------------
+    % Estado estacionario
     s = D.RA.ss; c = D.RCan.ss;
     p('ESTADO ESTACIONARIO (igual en A y B)    Modelo   RBC canonico\n');
     nombres = {'Y','C','I','K','N','KG','tau','T'};
@@ -18,7 +18,7 @@ function escribir_resultados(D, archivo)
     p('  %-6s %31.4f %13.4f\n', 'IG/Y', s.IG/s.Y, c.IG/c.Y);
     p('  %-6s %31.4f %13.4f\n\n', 'G/Y', (s.GB + s.IG)/s.Y, (c.GB + c.IG)/c.Y);
 
-    % ----------------------- Parte 1: AR(1) -------------------------------
+    % Parte 1: AR(1)
     p('PARTE 1 - SHOCKS AR(1) (rho = 0.9): multiplicador del producto dY/dG\n');
     p('  Impacto = dY/dG en t = 1. Acumulado = suma descontada (beta^t) de dY / suma descontada de dG.\n');
     p('  %-40s | %8s | %8s\n', 'Shock y regimen', 'Impacto', 'Acumul.');
@@ -37,7 +37,7 @@ function escribir_resultados(D, archivo)
     p('  Shock de productividad 1%%: Y sube %.2f%% (A), %.2f%% (B) y %.2f%% (RBC canonico) en t = 1\n\n', ...
       100*D.RA.eA.Y(1)/D.RA.ss.Y, 100*D.RB.eA.Y(1)/D.RB.ss.Y, 100*D.RCan.eA.Y(1)/D.RCan.ss.Y);
 
-    % ----------------------- Parte 2: Baxter y King -----------------------
+    % Parte 2: Baxter y King
     d = @(dur) find(D.duraciones == dur);
     S = @(caso, g, gasto, dur) D.bk{caso, g, gasto, d(dur)};
     u = @(S, v, t) (S.(v)(t + 1) - S.(v)(1))/S.dG;        % unidades de gasto
@@ -91,7 +91,7 @@ function escribir_resultados(D, archivo)
         p('  %-10s | %8.2f | %8.2f | %8.2f\n', nom, u(S(1, 1, 1, durs(k)), 'Y', 1), ...
           u(S(2, 1, 1, durs(k)), 'Y', 1), bk(k));
     end
-    % ----------------------- Parte 3: distintos gamma ---------------------
+    % Parte 3: distintos gamma
     if isfield(D, 'bkg')
         p('\nPARTE 3 - EXTENSION PROPIA: inversion publica PERMANENTE con distintos gamma\n');
         p('  %-34s', 'gamma');

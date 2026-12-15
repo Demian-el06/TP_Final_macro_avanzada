@@ -1,18 +1,6 @@
-%% =====================================================================
-%  RBC CON GASTO E INVERSION PUBLICA - corre todo el trabajo
-%
-%  1. Agrega Dynare al path (si no esta).
-%  2. Corre el modelo con shocks AR(1) (rbc_gasto_inversion.mod), los
-%     experimentos de Baxter y King (rbc_gasto_inversion_bk.mod), en los
-%     regimenes A (suma fija) y B (distorsivo), el RBC canonico y la
-%     extension propia (inversion publica con distintos valores de gamma).
-%  3. Guarda las simulaciones en resultados/simulaciones.mat.
-%  4. Escribe figuras/resultados.txt y las figuras en PNG (figuras/).
-%  5. Exporta las mismas figuras en PDF (figuras/pdf/).
-%
-%  Uso: abrir MATLAB u Octave y correr este archivo (boton Run).
-%  No hace falta cambiar ninguna ruta.
-%  =====================================================================
+% TP final Macro Avanzada - RBC con gasto e inversion publica
+% Corre todo: modelo con shocks AR(1), experimentos de Baxter y King y la
+% extension con distintos gamma. Guarda resultados y figuras (PNG y PDF).
 
 clear; close all; clc;
 
@@ -28,7 +16,7 @@ agregar_dynare();
 dir_inicial = pwd;
 cd(dir_cod);
 try
-    % ----------------- Parte 1: shocks AR(1) ------------------------------
+    % Parte 1: shocks AR(1)
     fprintf('Parte 1: shocks AR(1)...\n');
     D.RA   = correr_estocastico(1, 0.05);      % regimen A, gamma = 0.05
     D.RB   = correr_estocastico(2, 0.05);      % regimen B, gamma = 0.05
@@ -36,9 +24,9 @@ try
     D.RB0  = correr_estocastico(2, 0);         % regimen B, gamma = 0
     D.RCan = correr_estocastico(1, 0, 1);      % RBC canonico (sin gobierno)
 
-    % ----------------- Parte 2: experimentos de Baxter y King -------------
-    % D.bk{caso, g, gasto, d}: caso 1-2, g (1: gamma 0.05, 2: gamma 0),
-    % gasto 1-2 (basico, inversion), d indice en D.duraciones.
+    % Parte 2: experimentos de Baxter y King
+    % D.bk{caso, g, gasto, d}: caso 1-2 (regimen), g 1-2 (gamma 0.05 o 0),
+    % gasto 1-2 (basico o inversion), d = indice de la duracion
     fprintf('Parte 2: experimentos de Baxter y King...\n');
     D.duraciones = [0 1 2 4 6 10 20];          % 0 = permanente
     D.gammas     = [0.05 0];
@@ -54,10 +42,7 @@ try
             end
         end
     end
-    % ----------------- Parte 3: extension propia, distintos gamma ---------
-    % Aumento permanente de la inversion publica para varios valores de la
-    % productividad del capital publico, en los dos regimenes.
-    % D.bkg{caso, k}: caso 1-2, k indice en D.gammas_ext.
+    % Parte 3: inversion publica permanente con distintos gamma
     fprintf('Parte 3: inversion publica permanente con distintos gamma...\n');
     D.gammas_ext = [0 0.05 0.10 0.20 0.39];
     for caso = 1:2
@@ -73,7 +58,7 @@ cd(dir_inicial);
 
 save(fullfile(dir_res, 'simulaciones.mat'), 'D', '-v7');
 
-% ----------------- Resultados y figuras ---------------------------------
+% resultados y figuras
 escribir_resultados(D, fullfile(dir_fig, 'resultados.txt'));
 fprintf('Figuras en PNG...\n');
 graficar_todo(D, dir_fig, '.png');

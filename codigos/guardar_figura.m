@@ -1,10 +1,6 @@
 function guardar_figura(h, archivo)
-% Guarda la figura h. La extension de archivo define el formato:
-%   .png -> imagen (110 dpi)
-%   .pdf -> PDF vectorial, con la pagina del tamanio de la figura
-% Para el PDF primero se escribe un archivo temporal con un nombre sin
-% tildes en la carpeta actual (Octave en Windows a veces no puede escribir
-% PDF en rutas con tildes) y despues se copia al destino.
+% Guarda la figura en PNG o PDF segun la extension. El PDF se guarda primero
+% con un nombre temporal (Octave en Windows falla con rutas con tildes) y despues se copia.
     [~, ~, ext] = fileparts(archivo);
     if strcmpi(ext, '.pdf')
         set(h, 'units', 'centimeters');

@@ -1,8 +1,6 @@
 function R = correr_estocastico(caso, gam, canon)
-% Corre rbc_gasto_inversion.mod (shocks AR(1)) para el regimen A (1) o B (2)
-% y una productividad del capital publico gam. Con canon = 1 corre el RBC
-% canonico sin gobierno. Devuelve el estado estacionario (R.ss) y las IRFs
-% en niveles a cada shock (R.eA, R.eB, R.eI).
+% Corre rbc_gasto_inversion.mod para el regimen caso (1 = A, 2 = B) y gamma = gam.
+% canon = 1 corre el RBC canonico. Devuelve el estado estacionario (R.ss) y las IRFs.
     if nargin < 3, canon = 0; end
     limpiar_dynare('rbc_gasto_inversion');
     clear -global M_ oo_ options_ oo_recursive_ estim_params_ bayestopt_ estimation_info dataset_ dataset_info
@@ -25,7 +23,7 @@ function R = correr_estocastico(caso, gam, canon)
             if isfield(oo_.irfs, campo)
                 R.(shocks{j}).(v) = oo_.irfs.(campo)(:);
             else
-                R.(shocks{j}).(v) = zeros(100, 1);   % variable que no se mueve
+                R.(shocks{j}).(v) = zeros(100, 1);
             end
         end
     end

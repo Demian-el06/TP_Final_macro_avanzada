@@ -1,17 +1,11 @@
-// =====================================================================
-// RBC CON GASTO E INVERSION PUBLICA - EXPERIMENTOS DE BAXTER Y KING
-// Mismas ecuaciones que rbc_gasto_inversion.mod, pero sin incertidumbre:
-// en t = 1 el gasto sube por sorpresa y desde ahi todos saben como sigue
-// (prevision perfecta).
-//
-//   -DCASO=1|2   Regimen A (suma fija: tau fijo, T se ajusta) o
-//                regimen B (distorsivo: T fijo, tau se ajusta)
-//   -DGAM=0.05   productividad del capital publico
+// RBC con gasto e inversion publica - experimentos de Baxter y King
+// Prevision perfecta: en t = 1 el gasto sube por sorpresa (1% del producto
+// inicial) y desde ahi se conoce toda su trayectoria.
+//   -DCASO=1|2   regimen A o B
+//   -DGAM        gamma
 //   -DGASTO=1|2  sube el gasto basico (1) o la inversion publica (2)
-//   -DDUR=0|T    0 = para siempre ; T = durante T anios
-// El aumento es de 1% del producto inicial (una "unidad" en BK).
-// Los dos regimenes parten del mismo estado estacionario (tau = 0.2, T = 0).
-// =====================================================================
+//   -DDUR        anios que dura el aumento (0 = permanente)
+
 @#ifndef CASO
 @#define CASO = 1
 @#endif
@@ -37,7 +31,7 @@ gam    = @{GAM};
 deltaK = 0.10;
 deltaG = 0.10;
 
-// Calibracion (igual que en rbc_gasto_inversion.mod)
+// misma calibracion que rbc_gasto_inversion.mod
 taubar = 0.20; Nb = 0.20; sGB = 0.15; sGI = 0.05;
 rkB  = (1/beta - 1 + deltaK)/(1 - taubar);
 kyB  = alpha/rkB;
@@ -47,30 +41,30 @@ CB   = YB - deltaK*kyB*YB - (sGB+sGI)*YB;
 thetaL = (1-taubar)*(1-alpha)*YB/Nb*(1-Nb)/CB;
 GBss = sGB*YB;
 IGss = sGI*YB;
-Tbar = GBss + IGss - taubar*YB;   // = 0 con la calibracion de BK
+Tbar = GBss + IGss - taubar*YB;
 
-Y0 = YB;          // mismo estado estacionario inicial en los dos regimenes
-dG = 0.01*Y0;     // tamanio del aumento del gasto
+Y0 = YB;
+dG = 0.01*Y0;     // una "unidad" de gasto
 
 model;
-  thetaL/(1-N) = (1-tau)*w/C;                                // 1) trabajo
-  1/C = beta*((1-tau(+1))*rK(+1) + 1 - deltaK)/C(+1);        // 2) Euler
-  Y  = K(-1)^alpha*N^(1-alpha)*KG(-1)^gam;                   // 3) produccion (A = 1)
-  rK = alpha*Y/K(-1);                                        // 4) demanda de capital
-  w  = (1-alpha)*Y/N;                                        // 5) demanda de trabajo
-  G  = GB + IG;                                              // 6) gasto total
-  KG = (1-deltaG)*KG(-1) + IG;                               // 7) capital publico
-  tau*Y + T = GB + IG;                                       // 8) presupuesto del gobierno
+  thetaL/(1-N) = (1-tau)*w/C;                          // oferta de trabajo
+  1/C = beta*((1-tau(+1))*rK(+1) + 1 - deltaK)/C(+1);  // Euler
+  Y  = K(-1)^alpha*N^(1-alpha)*KG(-1)^gam;
+  rK = alpha*Y/K(-1);
+  w  = (1-alpha)*Y/N;
+  G  = GB + IG;
+  KG = (1-deltaG)*KG(-1) + IG;
+  tau*Y + T = GB + IG;                                 // presupuesto del gobierno
 @#if CASO == 1
-  tau = taubar;                                              // 9) regimen A: tau fijo
+  tau = taubar;   // regimen A
 @#else
-  T = Tbar;                                                  // 9) regimen B: T fijo
+  T = Tbar;       // regimen B
 @#endif
-  K  = (1-deltaK)*K(-1) + I;                                 // 10) capital privado
-  Y  = C + I + GB + IG;                                      // 11) recursos
+  K  = (1-deltaK)*K(-1) + I;
+  Y  = C + I + GB + IG;                                // recursos
 end;
 
-// ---------- Estado estacionario inicial (el mismo en A y B) ----------
+// estado estacionario inicial
 initval;
   GB = GBss; IG = IGss; G = GBss + IGss; KG = IGss/deltaG;
   rK = rkB; N = Nb; Y = YB; tau = taubar; T = Tbar;
@@ -79,9 +73,7 @@ end;
 steady(solve_algo=2, maxit=500);
 
 @#if DUR == 0
-// ---------- Aumento permanente: nuevo estado estacionario ----------
-// Los valores de las endogenas son solo el punto de partida; "steady"
-// calcula el nuevo estado estacionario.
+// aumento permanente: steady calcula el nuevo estado estacionario
 endval;
 @#if GASTO == 1
   GB = GBss + dG; IG = IGss; KG = IGss/deltaG;
@@ -94,7 +86,7 @@ endval;
 end;
 steady(solve_algo=2, maxit=500);
 @#else
-// ---------- Aumento por DUR anios (despues vuelve todo a como estaba) ----
+// aumento transitorio de DUR anios
 shocks;
 @#if GASTO == 1
   var GB; periods 1:@{DUR}; values (GBss + dG);
