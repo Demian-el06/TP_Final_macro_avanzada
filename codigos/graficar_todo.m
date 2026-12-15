@@ -1,5 +1,5 @@
 function graficar_todo(D, carpeta, ext)
-% Genera las 9 figuras del trabajo en la carpeta indicada.
+% Genera las figuras del trabajo (10 si estan las corridas de gamma) en la carpeta indicada.
 %   D       : simulaciones guardadas por main.m
 %   carpeta : carpeta de salida
 %   ext     : '.png' o '.pdf'
@@ -22,18 +22,18 @@ function graficar_todo(D, carpeta, ext)
     graficar_irf({{D.RA, 'Regimen A: suma fija', azul, g, '-'}, ...
                   {D.RB, 'Regimen B: distorsivo', rojo, g, '--'}, ...
                   {D.RCan, 'RBC canonico (sin gobierno)', gris, g, ':'}}, ...
-                 'eA', [1 1 1], f('fig1_productividad'), {'w', 'Salario (w)'}, 6, 'southeast');
+                 'eA', [1 1 1], f('fig1_productividad'), {'w', 'Salario (w)'});
 
     graficar_irf({{D.RA, 'Regimen A: suma fija', azul, g, '-'}, ...
                   {D.RB, 'Regimen B: distorsivo', rojo, g, '--'}}, ...
-                 'eB', [eB(D.RA) eB(D.RB)], f('fig2_gasto_ar1'), {'w', 'Salario (w)'}, 6, 'northeast');
+                 'eB', [eB(D.RA) eB(D.RB)], f('fig2_gasto_ar1'), {'w', 'Salario (w)'});
 
     graficar_irf({{D.RA0, 'A, gamma = 0', celeste, g, '-.'}, ...
                   {D.RB0, 'B, gamma = 0', naranja, g, ':'}, ...
                   {D.RA, 'A, gamma = 0.05', azul, g, '-'}, ...
                   {D.RB, 'B, gamma = 0.05', rojo, g, '--'}}, ...
                  'eI', [eI(D.RA0) eI(D.RB0) eI(D.RA) eI(D.RB)], f('fig3_inversion_ar1'), ...
-                 {'KG', 'Capital publico (KG)'}, 3, 'southeast');
+                 {'KG', 'Capital publico (KG)'});
 
     % ---------------- Parte 2: Baxter y King -----------------------------
     d = @(dur) find(D.duraciones == dur);
@@ -55,5 +55,10 @@ function graficar_todo(D, carpeta, ext)
                      {S(1, 1, 2, dur), 'A, gamma = 0.05', azul, '-'}, ...
                      {S(2, 1, 2, dur), 'B, gamma = 0.05', rojo, '--'}}, ...
                     'IG', inv_bk{k, 3}, f(inv_bk{k, 1}));
+    end
+
+    % ---------------- Parte 3: extension propia, distintos gamma -----------
+    if isfield(D, 'bkg')
+        graficar_gamma(D, f('fig10_gamma'));
     end
 end

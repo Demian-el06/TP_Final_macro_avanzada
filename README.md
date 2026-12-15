@@ -22,7 +22,7 @@ La corrida tarda menos de un minuto y genera:
 |---|---|
 | `resultados/simulaciones.mat` | Todas las simulaciones |
 | `figuras/resultados.txt` | Resumen numérico: estado estacionario, multiplicadores y comparación con Baxter y King |
-| `figuras/*.png` | Las 9 figuras en PNG |
+| `figuras/*.png` | Las 10 figuras en PNG |
 | `figuras/pdf/*.pdf` | Las mismas figuras en PDF vectorial |
 | `figuras/LEEME_figuras.txt` | Cómo leer cada figura |
 
@@ -39,7 +39,9 @@ codigos/
                                 (-DCASO, -DGAM, -DGASTO, -DDUR)
   correr_estocastico.m          Corre el modelo AR(1) y devuelve las IRFs
   correr_bk.m                   Corre un experimento de Baxter y King
-  graficar_todo.m               Arma las 9 figuras (PNG o PDF)
+  graficar_todo.m               Arma las 10 figuras (PNG o PDF)
+  graficar_gamma.m              Figura de la extension con distintos gamma (fig10)
+  leyenda_abajo.m               Leyenda unica debajo de los paneles
   graficar_irf.m, graficar_bk.m Figuras de cada tipo
   guardar_figura.m              Guarda en PNG o PDF según la extensión
   escribir_resultados.m         Escribe resultados.txt
@@ -50,6 +52,7 @@ codigos/
 
 - **Shocks AR(1)** (ρ = 0.9): productividad (regímenes A y B y RBC canónico sin gobierno), gasto básico e inversión pública (γ = 0.05 y γ = 0).
 - **Baxter y King** (previsión perfecta): aumentos del gasto básico o de la inversión pública de 1% del producto inicial, permanentes, por 4 años y por 1 año, en los dos regímenes; más la tabla de multiplicadores de impacto según la duración del aumento.
+- **Extensión propia** (previsión perfecta): aumento permanente de la inversión pública con γ ∈ {0, 0.05, 0.10, 0.20, 0.39} en los dos regímenes (figura `fig10_gamma` y Parte 3 de `resultados.txt`).
 
 ## Calibración (anual, Baxter y King 1993)
 

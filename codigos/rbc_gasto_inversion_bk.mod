@@ -76,7 +76,7 @@ initval;
   rK = rkB; N = Nb; Y = YB; tau = taubar; T = Tbar;
   K = alpha*Y/rK; I = deltaK*K; C = Y - I - GBss - IGss; w = (1-alpha)*Y/N;
 end;
-steady;
+steady(solve_algo=2, maxit=500);
 
 @#if DUR == 0
 // ---------- Aumento permanente: nuevo estado estacionario ----------
@@ -84,15 +84,15 @@ steady;
 // calcula el nuevo estado estacionario.
 endval;
 @#if GASTO == 1
-  GB = GBss + dG; IG = IGss;
+  GB = GBss + dG; IG = IGss; KG = IGss/deltaG;
 @#else
-  GB = GBss; IG = IGss + dG;
+  GB = GBss; IG = IGss + dG; KG = (IGss + dG)/deltaG;
 @#endif
-  G = GBss + IGss + dG; KG = IGss/deltaG;
+  G = GBss + IGss + dG;
   rK = rkB; N = Nb; Y = YB; tau = taubar; T = Tbar;
   K = alpha*Y/rK; I = deltaK*K; C = Y - I - GBss - IGss; w = (1-alpha)*Y/N;
 end;
-steady;
+steady(solve_algo=2, maxit=500);
 @#else
 // ---------- Aumento por DUR anios (despues vuelve todo a como estaba) ----
 shocks;

@@ -44,3 +44,8 @@ efecto tiene; y la inversion publica productiva deja efectos despues de que
 el gasto termina.
 
 Los numeros completos estan en resultados.txt.
+
+fig10_gamma
+  Extension propia: producto (en unidades) ante un aumento permanente de la
+  inversion publica para gamma = 0, 0.05, 0.10, 0.20 y 0.39, en el regimen A
+  (suma fija, izquierda) y en el B (distorsivo, derecha).

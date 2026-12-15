@@ -91,6 +91,35 @@ function escribir_resultados(D, archivo)
         p('  %-10s | %8.2f | %8.2f | %8.2f\n', nom, u(S(1, 1, 1, durs(k)), 'Y', 1), ...
           u(S(2, 1, 1, durs(k)), 'Y', 1), bk(k));
     end
+    % ----------------------- Parte 3: distintos gamma ---------------------
+    if isfield(D, 'bkg')
+        p('\nPARTE 3 - EXTENSION PROPIA: inversion publica PERMANENTE con distintos gamma\n');
+        p('  %-34s', 'gamma');
+        p(' %7.2f', D.gammas_ext); p('\n');
+        bkt = [1.16 2.64 4.12 7.09 13.02];   % Baxter y King, Tabla 4 (13.02 es gamma = 0.40)
+        filas_g = {1, 'Y', 1, 'Regimen A: Y al impacto';
+                   1, 'Y', 0, 'Regimen A: Y largo plazo';
+                   2, 'Y', 1, 'Regimen B: Y al impacto';
+                   2, 'Y', 0, 'Regimen B: Y largo plazo';
+                   2, 'tau', 0, 'Regimen B: tau largo plazo (pp)'};
+        for r = 1:size(filas_g, 1)
+            p('  %-34s', filas_g{r, 4});
+            for k = 1:numel(D.gammas_ext)
+                X = D.bkg{filas_g{r, 1}, k};
+                if strcmp(filas_g{r, 2}, 'tau')
+                    v = 100*(X.tau(end) - X.tau(1));
+                elseif filas_g{r, 3} == 1
+                    v = u(X, 'Y', 1);
+                else
+                    v = lp(X, 'Y');
+                end
+                p(' %7.2f', v);
+            end
+            p('\n');
+        end
+        p('  %-34s', 'Baxter y King, Tabla 4 (A, Y LP)'); p(' %7.2f', bkt); p('\n');
+    end
+
     fclose(fid);
     fprintf('Resumen numerico guardado en %s\n', archivo);
 end

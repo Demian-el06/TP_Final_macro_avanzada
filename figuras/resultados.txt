@@ -63,3 +63,12 @@ PARTE 2 - DURACION DEL AUMENTO DEL GASTO BASICO Y MULTIPLICADOR DE IMPACTO
   10 anios   |     0.75 |    -0.34 |     0.80
   20 anios   |     0.79 |    -0.30 |     0.86
   permanente |     0.80 |    -0.30 |     0.86
+
+PARTE 3 - EXTENSION PROPIA: inversion publica PERMANENTE con distintos gamma
+  gamma                                 0.00    0.05    0.10    0.20    0.39
+  Regimen A: Y al impacto               0.80    0.66    0.52    0.25   -0.25
+  Regimen A: Y largo plazo              1.06    2.31    3.58    6.17   11.34
+  Regimen B: Y al impacto              -0.30   -0.45   -0.61   -0.92   -1.50
+  Regimen B: Y largo plazo             -1.12    0.82    2.79    6.82   14.78
+  Regimen B: tau largo plazo (pp)       1.24    0.83    0.43   -0.34   -1.70
+  Baxter y King, Tabla 4 (A, Y LP)      1.16    2.64    4.12    7.09   13.02

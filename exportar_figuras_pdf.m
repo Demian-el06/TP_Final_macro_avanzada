@@ -1,6 +1,6 @@
 %% =====================================================================
 %  EXPORTAR FIGURAS EN PDF
-%  Genera las 9 figuras del trabajo como PDF vectorial en figuras/pdf/,
+%  Genera las figuras del trabajo como PDF vectorial en figuras/pdf/,
 %  a partir de las simulaciones guardadas en resultados/simulaciones.mat.
 %
 %  Si las simulaciones no existen todavia, primero hay que correr main.m

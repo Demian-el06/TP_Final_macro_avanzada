@@ -1,4 +1,4 @@
-function graficar_irf(casos, e, escala, archivo, panel5, kley, locley)
+function graficar_irf(casos, e, escala, archivo, panel5)
 % IRFs de los shocks AR(1). casos: {R, etiqueta, color, grosor, estilo}.
 % escala: un numero por caso que multiplica la IRF (para que el gasto suba
 % 1% del producto). Desvios en % del estado estacionario; tau en pp.
@@ -20,10 +20,8 @@ function graficar_irf(casos, e, escala, archivo, panel5, kley, locley)
         end
         plot(t, 0*t, 'k-', 'linewidth', 0.5);
         title(p{k,2}); xlabel('Anios'); xlim([0 H-1]); grid on;
-        if k == kley
-            hl = legend(hs, cellfun(@(x) x{2}, casos, 'UniformOutput', false), 'location', locley);
-            set(hl, 'fontsize', 8);
-        end
     end
+    % Leyenda unica debajo de los paneles (no tapa ninguna linea)
+    leyenda_abajo(h, hs, cellfun(@(x) x{2}, casos, 'UniformOutput', false));
     guardar_figura(h, archivo);
 end

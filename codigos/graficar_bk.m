@@ -29,11 +29,9 @@ function graficar_bk(casos, gasto, H, archivo)
         end
         plot(t, 0*t, 'k-', 'linewidth', 0.5);
         title(pan{k,2}); xlabel('Anios'); xlim([0 H]); grid on;
-        if k == 1
-            ylim([-0.1 1.4]);
-            hl = legend(hs, cellfun(@(x) x{2}, casos, 'UniformOutput', false), 'location', 'east');
-            set(hl, 'fontsize', 7);
-        end
+        if k == 1, ylim([-0.1 1.4]); end
     end
+    % Leyenda unica debajo de los paneles (no tapa ninguna linea)
+    leyenda_abajo(h, hs, cellfun(@(x) x{2}, casos, 'UniformOutput', false));
     guardar_figura(h, archivo);
 end

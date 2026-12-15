@@ -2,9 +2,10 @@
 %  RBC CON GASTO E INVERSION PUBLICA - corre todo el trabajo
 %
 %  1. Agrega Dynare al path (si no esta).
-%  2. Corre el modelo con shocks AR(1) (rbc_gasto_inversion.mod) y los
+%  2. Corre el modelo con shocks AR(1) (rbc_gasto_inversion.mod), los
 %     experimentos de Baxter y King (rbc_gasto_inversion_bk.mod), en los
-%     regimenes A (suma fija) y B (distorsivo), y el RBC canonico.
+%     regimenes A (suma fija) y B (distorsivo), el RBC canonico y la
+%     extension propia (inversion publica con distintos valores de gamma).
 %  3. Guarda las simulaciones en resultados/simulaciones.mat.
 %  4. Escribe figuras/resultados.txt y las figuras en PNG (figuras/).
 %  5. Exporta las mismas figuras en PDF (figuras/pdf/).
@@ -51,6 +52,17 @@ try
                     D.bk{caso, g, gasto, d} = correr_bk(caso, D.gammas(g), gasto, dur);
                 end
             end
+        end
+    end
+    % ----------------- Parte 3: extension propia, distintos gamma ---------
+    % Aumento permanente de la inversion publica para varios valores de la
+    % productividad del capital publico, en los dos regimenes.
+    % D.bkg{caso, k}: caso 1-2, k indice en D.gammas_ext.
+    fprintf('Parte 3: inversion publica permanente con distintos gamma...\n');
+    D.gammas_ext = [0 0.05 0.10 0.20 0.39];
+    for caso = 1:2
+        for k = 1:numel(D.gammas_ext)
+            D.bkg{caso, k} = correr_bk(caso, D.gammas_ext(k), 2, 0);
         end
     end
 catch err
